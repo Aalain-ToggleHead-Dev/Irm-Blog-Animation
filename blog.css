@@ -325,7 +325,7 @@
   }
 
   .single-billboard.mobile-sticky-runway {
-    --mobile-sticky-distance: 673px;
+    --mobile-sticky-distance: 0;
   }
 
   .single-billboard .blog-mobile-background {
