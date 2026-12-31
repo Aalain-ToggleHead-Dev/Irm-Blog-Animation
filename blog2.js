@@ -38,27 +38,54 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const mobileTakeawayContent = document.querySelector(
+    ".blog-mobile-background .keyTakeAways_description"
+  );
+  const sourceCard = desktopTakeaways?.querySelector(".card_col");
+  if (mobileTakeawayContent && sourceCard) {
+    const testSection = document.createElement("div");
+    testSection.className = "list_wrapper mobile-scroll-test-cards";
+
+    const testHeading = document.createElement("p");
+    testHeading.className = "list_text";
+    testHeading.textContent = "Mobile scroll test cards";
+    testSection.appendChild(testHeading);
+
+    const testRow = document.createElement("div");
+    testRow.className = "card_row";
+    for (let index = 1; index <= 4; index += 1) {
+      const card = sourceCard.cloneNode(true);
+      const descriptions = card.querySelectorAll(".card_desc");
+      if (descriptions[1]) {
+        descriptions[1].textContent = `Mobile scroll test card ${index}`;
+      }
+      if (descriptions[3]) {
+        descriptions[3].textContent =
+          "Temporary card content for checking the mobile sticky scroll.";
+      }
+      const button = card.querySelector(".card_btn");
+      if (button) button.textContent = "TEST";
+      testRow.appendChild(card);
+    }
+    testSection.appendChild(testRow);
+    mobileTakeawayContent.appendChild(testSection);
+  }
+
   const mobileBanner = document.querySelector(".single-billboard");
   const mobilePanel = document.querySelector(
     ".blog-mobile-background .keyTakeAways"
   );
-  const mobileTakeawayContent = mobilePanel?.querySelector(
-    ".keyTakeAways_description"
-  );
-  let mobileScrollDistance = 0;
-
   const updateMobileStickySection = () => {
     if (!mobileBanner || !mobilePanel || !mobileTakeawayContent) return;
 
     if (window.matchMedia("(max-width: 600px)").matches) {
-      mobileScrollDistance = Math.max(
+      const contentScrollDistance = Math.max(
         0,
         mobileTakeawayContent.scrollHeight - mobilePanel.clientHeight
       );
-      mobileBanner.style.setProperty(
-        "--mobile-sticky-distance",
-        `${mobileScrollDistance}px`
-      );
+      const stickyDistance = 673;
+      mobileBanner.classList.add("mobile-sticky-runway");
+      mobileBanner.style.removeProperty("--mobile-sticky-distance");
 
       const trackHeight = Math.max(0, mobilePanel.clientHeight - 24);
       const thumbHeight = Math.min(
@@ -75,21 +102,22 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       const sectionTop = mobileBanner.getBoundingClientRect().top;
-      const progress = mobileScrollDistance
-        ? Math.min(1, Math.max(0, -sectionTop / mobileScrollDistance))
+      const progress = stickyDistance
+        ? Math.min(1, Math.max(0, -sectionTop / stickyDistance))
         : 0;
-      mobileTakeawayContent.style.transform = `translateY(${-mobileScrollDistance * progress}px)`;
+      mobileTakeawayContent.style.transform =
+        `translateY(${-contentScrollDistance * progress}px)`;
       mobilePanel.style.setProperty(
         "--takeaway-scroll-thumb-offset",
         `${(trackHeight - thumbHeight) * progress}px`
       );
     } else {
+      mobileBanner.classList.remove("mobile-sticky-runway");
       mobileBanner.style.removeProperty("--mobile-sticky-distance");
       mobileBanner.style.removeProperty("min-height");
       mobileTakeawayContent.style.removeProperty("transform");
       mobilePanel.style.removeProperty("--takeaway-scroll-thumb-height");
       mobilePanel.style.removeProperty("--takeaway-scroll-thumb-offset");
-      mobileScrollDistance = 0;
     }
   };
 

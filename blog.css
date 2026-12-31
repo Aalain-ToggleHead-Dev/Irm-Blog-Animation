@@ -324,6 +324,10 @@
     overflow: visible;
   }
 
+  .single-billboard.mobile-sticky-runway {
+    --mobile-sticky-distance: 673px;
+  }
+
   .single-billboard .blog-mobile-background {
     position: sticky !important;
     top: 0;
@@ -331,6 +335,7 @@
     width: 100%;
     height: 100svh;
     background: #fff;
+    overflow: visible;
     z-index: 4;
   }
 
@@ -344,7 +349,7 @@
   .single-billboard .blog-mobile-background .keyTakeAways {
     top: 25%;
     bottom: 0;
-    height: 650px;
+    height: 673px;
     overflow: hidden;
     padding: 10px 12px 0;
   }
