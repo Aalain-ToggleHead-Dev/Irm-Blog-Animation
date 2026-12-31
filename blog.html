@@ -2024,6 +2024,10 @@
           display: none;
         }
 
+        .blog-mobile-background .blog_banner_custom--small {
+          display: none;
+        }
+
         @media (max-width: 992px) {
           .blog-desktop-background {
             display: none;
@@ -2044,6 +2048,16 @@
           }
 
           .blog-mobile-background {
+            display: block;
+          }
+        }
+
+        @media (max-width: 500px) {
+          .blog-mobile-background .blog_banner_custom--default {
+            display: none;
+          }
+
+          .blog-mobile-background .blog_banner_custom--small {
             display: block;
           }
         }
@@ -2214,7 +2228,12 @@
             <img
               src="https://www.theirmindia.org/blog/wp-content/uploads/2026/09/400-x-300_Robots-at-the-Front-Desk-Risks-at-the-Door.png"
               alt=""
-              class="blog_banner_custom"
+              class="blog_banner_custom blog_banner_custom--default"
+            />
+            <img
+              src="mobile_img.png"
+              alt=""
+              class="blog_banner_custom blog_banner_custom--small"
             />
             <div class="keyTakeAways">
               <div class="keyTakeAways_description">
