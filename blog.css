@@ -102,8 +102,6 @@
   display: flex;
   align-items: center;
   /* justify-content: center; */
-  padding-top: 0;
-  padding-bottom: 0;
 }
 
 .single-entry-wrap {
@@ -127,9 +125,6 @@
 }
 .keyTakeAways .list_wrapper:not(:last-child) {
   margin-bottom: 40px;
-}
-.single-billboard .keyTakeAways .list_wrapper:not(:last-child) {
-  margin-bottom: 0;
 }
 .keyTakeAways .list_wrapper:nth-child(2n+2) .card_col {
   background-color: #12406F;
