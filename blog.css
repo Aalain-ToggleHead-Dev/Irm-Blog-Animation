@@ -325,7 +325,7 @@
   }
 
   .single-billboard.mobile-sticky-runway {
-    --mobile-sticky-distance: 0;
+    --mobile-sticky-distance: 0!important;
   }
 .atbssuga-block{
     --mobile-sticky-distance: 0;
