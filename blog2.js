@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
         trigger: offsetWrap,
         start: () => "top " + getActiveImageHeight(),
         end: () => "+=" + window.innerHeight * 2,  // total scroll distance for BOTH phases
-        scrub: 1.2,                                // smoothing: higher = smoother/laggier
+        scrub: 0.8,                                // smoothing: higher = smoother/laggier
         pin: article,
         pinSpacing: true,
         anticipatePin: 1,
@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
         state,
         {
           opacity: 1,
-          duration: 2,
+          duration: 1.3,
           ease: "power2.inOut",
           onUpdate: () => setCardOpacity(state.opacity),
         },
