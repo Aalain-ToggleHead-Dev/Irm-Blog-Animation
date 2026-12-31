@@ -320,7 +320,7 @@
 
 @media screen and (max-width: 600px) {
   .single-billboard {
-    height: 76svh;
+    height: calc(100svh + var(--mobile-sticky-distance, 0px));
     overflow: visible;
   }
 
@@ -336,6 +336,7 @@
 
   .single-billboard .blog-mobile-background > .blog_banner_custom {
     height: 30svh;
+    min-height: 0;
     object-fit: cover;
     object-position: center top;
   }
@@ -343,11 +344,9 @@
   .single-billboard .blog-mobile-background .keyTakeAways {
     top: 25%;
     bottom: 0;
-    height: auto;
+    height: 650px;
     overflow: hidden;
     padding: 10px 12px 0;
-    --takeaway-scroll-thumb-height: 30px;
-    --takeaway-scroll-thumb-offset: 0px;
   }
 
   .single-billboard .blog-mobile-background .keyTakeAways::-webkit-scrollbar {

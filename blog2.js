@@ -51,14 +51,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!mobileBanner || !mobilePanel || !mobileTakeawayContent) return;
 
     if (window.matchMedia("(max-width: 600px)").matches) {
-      const viewportHeight = window.visualViewport?.height || window.innerHeight;
-      mobileBanner.style.height = `${viewportHeight}px`;
-
       mobileScrollDistance = Math.max(
         0,
         mobileTakeawayContent.scrollHeight - mobilePanel.clientHeight
       );
-      mobileBanner.style.height = `${viewportHeight + mobileScrollDistance}px`;
+      mobileBanner.style.setProperty(
+        "--mobile-sticky-distance",
+        `${mobileScrollDistance}px`
+      );
 
       const trackHeight = Math.max(0, mobilePanel.clientHeight - 24);
       const thumbHeight = Math.min(
@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `${(trackHeight - thumbHeight) * progress}px`
       );
     } else {
-      mobileBanner.style.removeProperty("height");
+      mobileBanner.style.removeProperty("--mobile-sticky-distance");
       mobileBanner.style.removeProperty("min-height");
       mobileTakeawayContent.style.removeProperty("transform");
       mobilePanel.style.removeProperty("--takeaway-scroll-thumb-height");
