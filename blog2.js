@@ -96,7 +96,25 @@ document.addEventListener("DOMContentLoaded", () => {
     setCardOpacity(0);
 
     const scrollKeyTakeaways = (event) => {
-      const content = event.currentTarget;
+      const content = [...keyTakeAwayContent].find((candidate) => {
+        const panel = candidate.closest(".keyTakeAways");
+        const panelStyle = panel && getComputedStyle(panel);
+        const bounds = candidate.getBoundingClientRect();
+
+        return (
+          panelStyle?.visibility === "visible" &&
+          Number.parseFloat(panelStyle.opacity) > 0.01 &&
+          event.clientX >= bounds.left &&
+          event.clientX <= bounds.right &&
+          event.clientY >= bounds.top &&
+          event.clientY <= bounds.bottom
+        );
+      });
+
+      if (!content) {
+        return;
+      }
+
       const maxScrollTop = content.scrollHeight - content.clientHeight;
       const canScrollUp = event.deltaY < 0 && content.scrollTop > 0;
       const canScrollDown =
@@ -113,8 +131,9 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     };
 
-    keyTakeAwayContent.forEach((content) => {
-      content.addEventListener("wheel", scrollKeyTakeaways, { passive: false });
+    document.addEventListener("wheel", scrollKeyTakeaways, {
+      passive: false,
+      capture: true,
     });
 
     gsap.set(images, { scale: 1, transformOrigin: "center center" });
@@ -171,9 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return () => {
       timeline.scrollTrigger?.kill(true);
       timeline.kill();
-      keyTakeAwayContent.forEach((content) => {
-        content.removeEventListener("wheel", scrollKeyTakeaways);
-      });
+      document.removeEventListener("wheel", scrollKeyTakeaways, true);
       clearCardStyles();
       offsetWrap.style.removeProperty("margin-top");
       offsetWrap.style.removeProperty("margin-bottom");
