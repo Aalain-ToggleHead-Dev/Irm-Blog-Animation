@@ -41,36 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileTakeawayContent = document.querySelector(
     ".blog-mobile-background .keyTakeAways_description"
   );
-  const sourceCard = desktopTakeaways?.querySelector(".card_col");
-  if (mobileTakeawayContent && sourceCard) {
-    const testSection = document.createElement("div");
-    testSection.className = "list_wrapper mobile-scroll-test-cards";
-
-    const testHeading = document.createElement("p");
-    testHeading.className = "list_text";
-    testHeading.textContent = "Mobile scroll test cards";
-    testSection.appendChild(testHeading);
-
-    const testRow = document.createElement("div");
-    testRow.className = "card_row";
-    for (let index = 1; index <= 4; index += 1) {
-      const card = sourceCard.cloneNode(true);
-      const descriptions = card.querySelectorAll(".card_desc");
-      if (descriptions[1]) {
-        descriptions[1].textContent = `Mobile scroll test card ${index}`;
-      }
-      if (descriptions[3]) {
-        descriptions[3].textContent =
-          "Temporary card content for checking the mobile sticky scroll.";
-      }
-      const button = card.querySelector(".card_btn");
-      if (button) button.textContent = "TEST";
-      testRow.appendChild(card);
-    }
-    testSection.appendChild(testRow);
-    mobileTakeawayContent.appendChild(testSection);
-  }
-
   const mobileBanner = document.querySelector(".single-billboard");
   const mobilePanel = document.querySelector(
     ".blog-mobile-background .keyTakeAways"
@@ -83,9 +53,15 @@ document.addEventListener("DOMContentLoaded", () => {
         0,
         mobileTakeawayContent.scrollHeight - mobilePanel.clientHeight
       );
-      const stickyDistance = 673;
+      const stickyDistance = Math.min(
+        800,
+        Math.max(240, contentScrollDistance)
+      );
       mobileBanner.classList.add("mobile-sticky-runway");
-      mobileBanner.style.removeProperty("--mobile-sticky-distance");
+      mobileBanner.style.setProperty(
+        "--mobile-sticky-distance",
+        `${stickyDistance}px`
+      );
 
       const trackHeight = Math.max(0, mobilePanel.clientHeight - 24);
       const thumbHeight = Math.min(

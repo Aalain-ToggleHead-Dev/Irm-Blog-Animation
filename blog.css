@@ -327,7 +327,9 @@
   .single-billboard.mobile-sticky-runway {
     --mobile-sticky-distance: 0;
   }
-
+.atbssuga-block{
+    --mobile-sticky-distance: 0;
+}
   .single-billboard .blog-mobile-background {
     position: sticky !important;
     top: 0;
@@ -349,7 +351,9 @@
   .single-billboard .blog-mobile-background .keyTakeAways {
     top: 25%;
     bottom: 0;
-    height: 673px;
+    height: calc(75svh - 16px);
+    min-height: 420px;
+    max-height: 673px;
     overflow: hidden;
     padding: 10px 12px 0;
   }
@@ -387,6 +391,8 @@
   .single-billboard .blog-mobile-background .keyTakeAways_description {
     height: auto;
     max-height: none;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
   }
 
   .single-billboard .blog-mobile-background .list_text {
